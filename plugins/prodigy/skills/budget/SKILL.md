@@ -42,15 +42,27 @@ around it.
   book themselves, so leave those alone.
 - When Roblox earnings get cashed out, call `cash_out_roblox` with the
   dollars that actually landed.
+- **"Look at our group funds" / "add group funds to the budget"**: if you
+  have browser tools (Claude in Chrome), open
+  `https://create.roblox.com/dashboard/group/payouts?groupId=35867678` in
+  the user's own browser. It redirects through the Creator Hub, so give it
+  several seconds, and reopen that URL if it lands on another page. Read
+  the **Group Funds** Robux figure and the dollar value under it, then call
+  `record_group_funds` with both exactly as shown. Without a browser, ask
+  the user for the two figures. Never log the balance itself as income.
+  The tool books only the change and handles payouts and the split a member holds.
+  If it reports an unexplained drop, tell the user and book nothing.
 - Use `set_ownership` for a share of a project, `set_line_budget` for money
   set aside per line, and `set_spending_cap` for the studio's monthly cap.
 
 ## Roblox money: facts the user has confirmed
 
-- 2PRT's earnings are split by Roblox: the group keeps 80%, and two 10%
-  payouts go out automatically. One of those 10% cuts is studio money that
-  a member holds only so the group keeps its verified badge, which is why
-  the studio's share shows as 90%. The other 10% is a developer's pay.
+- 2PRT's earnings are split by Roblox at the experience level: the group
+  gets 80%, and two 10% splits go straight to two people as the Robux are
+  earned. They never pass through group funds, so the group's payout
+  history doesn't show them. One 10% cut is studio money that a member
+  holds only so the group keeps its verified badge, which is why the
+  studio's share shows as 90%. The other 10% is a developer's pay.
 - Group payouts use the higher-value Robux first: $0.0054 each for
   purchases by verified US 18+ players, against $0.0038 standard. The
   payout screen's dollar figure is what Roblox values a payout at, so log

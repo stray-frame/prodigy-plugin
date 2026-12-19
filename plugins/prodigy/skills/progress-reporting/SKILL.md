@@ -58,6 +58,11 @@ they say so — not for tidying the board on your own initiative.
 - Finished work, the member's or the team's ("what did we ship this week",
   patch notes): `get_done_tasks` reads every card moved to Done on the
   project, with completion summaries and descriptions. Read-only.
+- A manager wants to approve points ("approve Lejam's cards", "what's waiting
+  for approval"): `get_approvals`, then show whose cards, how many and the
+  total, and get a yes before `approve_tasks`. There is no undo. Finishing a
+  card is never a reason to approve it. `send_back_task` returns one for
+  rework with the manager's reason.
 - Card belongs to someone else: `assign_task` with the card id and the
   person's name as the member said it ("assign this to Lejam"). Anyone on
   the card's project team can hand it to anyone else on that team; managers
